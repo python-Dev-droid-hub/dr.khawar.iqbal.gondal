@@ -8,8 +8,8 @@ services:
     image: dr-khawar-portfolio:latest
     container_name: dr-khawar-web
     restart: unless-stopped
-    ports:
-      - "${APP_PORT:-3000}:3000"
+    networks:
+      - proxy
     environment:
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://www.drkhawargondal.com}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
@@ -27,3 +27,8 @@ services:
       timeout: 5s
       retries: 3
       start_period: 40s
+
+networks:
+  proxy:
+    external: true
+    name: proxy

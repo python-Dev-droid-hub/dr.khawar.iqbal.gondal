@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Required for lean Docker / VPS deploys (`node server.js` from .next/standalone)
+  output: "standalone",
   transpilePackages: ["three", "@react-three/fiber", "@react-three/drei"],
   poweredByHeader: false,
   compress: true,

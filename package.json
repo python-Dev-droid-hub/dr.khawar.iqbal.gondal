@@ -7,7 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "validate:services": "npx --yes tsx scripts/validate-services.ts"
+    "validate:services": "npx --yes tsx scripts/validate-services.ts",
+    "docker:build": "docker compose build",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f web"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.1",
